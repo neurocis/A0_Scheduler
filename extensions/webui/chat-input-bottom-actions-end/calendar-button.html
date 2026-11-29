@@ -789,6 +789,18 @@
   }
 
 
+  /* Scheduler-installed label collapse: use higher specificity + !important
+     to beat core bottom-actions-bar inline styles. Hides both <p> labels
+     (used by Nudge and Scheduler) and <span> labels (used by Pause Agent),
+     which the core 640px rule misses. Shared with A0_MailMaster so each
+     plugin provides the same behavior independently. */
+  @media (max-width: 900px) {
+    .chat-bottom-actions-bar.text-buttons-row .text-button p,
+    .chat-bottom-actions-bar.text-buttons-row .text-button span { display: none !important; }
+    .chat-bottom-actions-bar.text-buttons-row .text-button { max-height: 25px; }
+  }
+
+
   @container (max-width: 1040px) {
     .a0-agent-calendar-caldav-form {
       grid-template-columns: minmax(0, 1fr) minmax(120px, 0.75fr) minmax(140px, 0.8fr) !important;
